@@ -75,12 +75,14 @@ export const programs = [
 ] as const;
 
 export const ecosystemItems = [
-  { label: "Education", icon: "book", position: "top" },
-  { label: "Empowerment", icon: "sprout", position: "right" },
-  { label: "Creativity", icon: "palette", position: "bottom" },
-  { label: "Compassion", icon: "heart", position: "left" },
-  { label: "Community", icon: "users", position: "topRight" },
-  { label: "Nature", icon: "leaf", position: "bottomLeft" }
+  { label: "Education", icon: "book" },
+  { label: "Empowerment", icon: "sprout" },
+  { label: "Creativity", icon: "palette" },
+  { label: "Compassion", icon: "heart" },
+  { label: "Community", icon: "users" },
+  { label: "Nature", icon: "leaf" },
+  { label: "Healing", icon: "sparkles" },
+  { label: "Belonging", icon: "handshake" }
 ] as const;
 
 export const impactSnapshot = [

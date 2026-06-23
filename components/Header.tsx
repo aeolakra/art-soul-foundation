@@ -29,7 +29,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition duration-300 ${
         scrolled
           ? isDark
             ? "border-b border-[#d4a853]/18 bg-[rgba(8,20,15,0.84)] shadow-lg shadow-black/20 backdrop-blur-xl"
@@ -60,7 +60,7 @@ export function Header() {
             <Link
               key={link.label}
               href={link.href}
-              className="relative text-white/88 transition hover:text-white focus-visible:outline focus-visible:outline-2"
+              className="nav-link relative text-white/88 transition hover:text-white focus-visible:outline focus-visible:outline-2"
             >
               {link.label}
             </Link>
@@ -69,7 +69,7 @@ export function Header() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
-          <ButtonLink href="#support" variant="gold">
+          <ButtonLink href="#support" variant="light">
             Donate Now
           </ButtonLink>
         </div>
@@ -109,7 +109,7 @@ export function Header() {
                 </Link>
               ))}
             </nav>
-            <ButtonLink href="#support" variant="gold" className="mt-3 w-full" icon={<Heart size={17} />}>
+            <ButtonLink href="#support" variant="light" className="mt-3 w-full" icon={<Heart size={17} />}>
               Donate Now
             </ButtonLink>
           </div>

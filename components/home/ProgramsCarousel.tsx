@@ -1,105 +1,117 @@
-"use client";
-
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import Image from "next/image";
-import { useRef } from "react";
-import { IconBadge } from "@/components/IconBadge";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { programs } from "@/data/home";
 
-export function ProgramsCarousel() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+function ProgramIllustration({ title }: { title: string }) {
+  if (title === "Education Support") {
+    return (
+      <svg viewBox="0 0 220 180" aria-hidden="true">
+        <path d="M38 45c29-12 53-8 72 10v91c-20-19-44-23-72-11V45Z" />
+        <path d="M110 55c20-18 45-22 72-10v90c-27-12-52-8-72 11V55Z" />
+        <path d="M58 70c14-3 25-1 36 6M58 94c14-3 25-1 36 6M126 76c12-7 24-9 38-6M126 100c12-7 24-9 38-6" />
+      </svg>
+    );
+  }
 
-  const scroll = (direction: "left" | "right") => {
-    const node = scrollerRef.current;
-    if (!node) return;
-    const amount = Math.min(node.clientWidth * 0.82, 620);
-    node.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" });
-  };
+  if (title === "Life Skills & Leadership") {
+    return (
+      <svg viewBox="0 0 220 180" aria-hidden="true">
+        <path d="M46 132c20-43 50-70 92-83" />
+        <path d="M121 43h29v29" />
+        <path d="M92 126a20 20 0 1 0 0-40 20 20 0 0 0 0 40Z" />
+        <path d="M61 148c8-18 18-26 31-26s24 8 32 26" />
+      </svg>
+    );
+  }
+
+  if (title === "Community Initiatives") {
+    return (
+      <svg viewBox="0 0 220 180" aria-hidden="true">
+        <circle cx="82" cy="90" r="43" />
+        <circle cx="138" cy="90" r="43" />
+        <path d="M110 55c15 8 24 20 28 35-4 15-13 27-28 35-15-8-24-20-28-35 4-15 13-27 28-35Z" />
+      </svg>
+    );
+  }
+
+  if (title === "Little Earth Makers") {
+    return (
+      <svg viewBox="0 0 220 180" aria-hidden="true">
+        <path d="M110 144V81" />
+        <path d="M110 99c-28-3-45-20-49-51 32 3 49 20 49 51Z" />
+        <path d="M110 113c30-3 47-20 51-52-32 3-49 20-51 52Z" />
+        <path d="M63 145h94" />
+      </svg>
+    );
+  }
+
+  if (title === "Health & Wellness Outreach") {
+    return (
+      <svg viewBox="0 0 220 180" aria-hidden="true">
+        <path d="M110 143S47 105 47 67c0-22 27-35 45-18l18 17 18-17c18-17 45-4 45 18 0 38-63 76-63 76Z" />
+        <path d="M56 93h32l10-20 21 43 12-23h33" />
+      </svg>
+    );
+  }
 
   return (
-    <div className="min-w-0 lg:grid lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start lg:gap-3">
-      <FadeIn className="max-w-md lg:max-w-none">
-        <div>
-          <SectionLabel>Our Programs</SectionLabel>
-          <h2 className="font-display max-w-xl text-4xl font-semibold leading-none text-[var(--charcoal)] lg:text-[2.05rem]">
-            Programs That Create Possibilities
-          </h2>
-          <p className="mt-4 text-sm leading-6 text-[var(--muted)] lg:text-[0.82rem] lg:leading-6">
+    <svg viewBox="0 0 220 180" aria-hidden="true">
+      <circle cx="82" cy="86" r="42" />
+      <circle cx="128" cy="92" r="42" />
+      <path d="M48 132c35-7 67-22 96-45" />
+      <path d="M75 54c35 4 63 18 85 42" />
+    </svg>
+  );
+}
+
+export function ProgramsCarousel() {
+  return (
+    <section
+      id="programs"
+      className="theme-section-alt relative scroll-mt-[88px] overflow-hidden py-20 md:scroll-mt-[96px] md:py-24"
+    >
+      <div className="floral-outline floral-outline-programs" aria-hidden="true" />
+      <div className="section-shell relative z-10">
+        <FadeIn className="mx-auto max-w-3xl text-center">
+          <SectionLabel className="text-center">Programs</SectionLabel>
+          <h2 className="section-heading">Programs That Create Possibilities</h2>
+          <p className="body-copy mx-auto mt-5 max-w-2xl">
             Each program supports children and communities through care, creativity, education, and
             meaningful participation.
           </p>
-        </div>
-        <a
-          href="#programs"
-          className="mt-5 inline-flex min-h-9 items-center gap-3 rounded-full border border-[var(--line)] bg-[var(--site-surface-strong)] px-4 text-[0.72rem] font-extrabold text-[var(--muted)] transition hover:border-[var(--gold)] hover:text-[var(--forest)] focus-visible:outline focus-visible:outline-2"
-        >
-          Explore All Programs
-          <ArrowRight size={15} aria-hidden="true" />
-        </a>
-        <div className="mt-4 flex gap-2">
-          <button
-            type="button"
-            aria-label="Scroll programs left"
-            onClick={() => scroll("left")}
-            className="theme-control-button grid h-9 w-9 place-items-center rounded-full border focus-visible:outline focus-visible:outline-2"
-          >
-            <ArrowLeft size={18} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            aria-label="Scroll programs right"
-            onClick={() => scroll("right")}
-            className="theme-control-button grid h-9 w-9 place-items-center rounded-full border focus-visible:outline focus-visible:outline-2"
-          >
-            <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </div>
-      </FadeIn>
+        </FadeIn>
 
-      <FadeIn className="program-card-window min-w-0 xl:justify-self-start" delay={0.08}>
-        <div
-          ref={scrollerRef}
-          tabIndex={0}
-          aria-label="Horizontally scrollable program cards"
-          className="program-card-strip mt-8 flex snap-x items-start gap-4 overflow-x-auto pb-3 pr-3 [scrollbar-color:var(--gold)_transparent] [scrollbar-width:thin] lg:mt-0 xl:pr-0"
-        >
-          {programs.map((program, index) => (
-            <article
-              key={program.title}
-              className="program-mini-card theme-tile group relative h-[268px] w-[176px] shrink-0 snap-start overflow-hidden rounded-lg border transition duration-300 hover:-translate-y-1 md:h-[260px] md:w-[198px] xl:w-[206px]"
-            >
-              <div className="relative h-[108px] overflow-hidden md:h-[116px]">
-                <Image
-                  src="/images/ArtHero.png"
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) 176px, (max-width: 1280px) 198px, 206px"
-                  className="object-cover transition duration-500 group-hover:scale-[1.04]"
-                  style={{ objectPosition: program.imagePosition }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/34 via-black/4 to-transparent" />
-                <div className="theme-image-tint" aria-hidden="true" />
-              </div>
-              <IconBadge
-                name={program.icon}
-                tone={index % 3 === 0 ? "forest" : index % 3 === 1 ? "gold" : "terracotta"}
-                size="sm"
-                className="program-card-badge absolute left-4 top-[88px] z-10 md:top-[96px]"
-              />
-              <div className="px-4 pb-3 pt-7">
-                <h3 className="font-display text-lg font-semibold leading-tight text-[var(--charcoal)]">
-                  {program.title}
-                </h3>
-                <p className="program-card-description mt-2 text-[0.68rem] font-medium leading-5 text-[var(--muted)]">
-                  {program.description}
-                </p>
-              </div>
-            </article>
-          ))}
+        <div className="program-feature-list mt-14">
+          {programs.map((program, index) => {
+            const reversed = index % 2 === 1;
+
+            return (
+              <FadeIn
+                key={program.title}
+                staggerIndex={index}
+                className={`program-feature-reveal ${reversed ? "is-reversed" : ""}`}
+              >
+                <article className={`program-feature-row ${reversed ? "is-reversed" : ""}`}>
+                  <div
+                    className={`program-visual-block ${
+                      index % 2 === 0 ? "tone-terracotta" : "tone-sage"
+                    }`}
+                  >
+                    <div className="program-illustration">
+                      <ProgramIllustration title={program.title} />
+                    </div>
+                  </div>
+                  <div className="program-feature-copy">
+                    <span className="program-tag">Program</span>
+                    <h3>{program.title}</h3>
+                    <p>{program.description}</p>
+                  </div>
+                </article>
+              </FadeIn>
+            );
+          })}
         </div>
-      </FadeIn>
-    </div>
+      </div>
+    </section>
   );
 }
